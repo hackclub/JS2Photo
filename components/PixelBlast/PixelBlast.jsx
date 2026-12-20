@@ -412,7 +412,7 @@ const PixelBlast = ({
       const quadGeom = new THREE.PlaneGeometry(2, 2);
       const quad = new THREE.Mesh(quadGeom, material);
       scene.add(quad);
-      const clock = new THREE.Clock();
+      const clock = new THREE.Timer();
       const setSize = () => {
         const w = container.clientWidth || 1;
         const h = container.clientHeight || 1;
@@ -521,7 +521,7 @@ const PixelBlast = ({
           return;
         }
         uniforms.uTime.value =
-          timeOffset + clock.getElapsedTime() * speedRef.current;
+          timeOffset + clock.update().getElapsed() * speedRef.current;
         if (liquidEffect)
           liquidEffect.uniforms.get("uTime").value = uniforms.uTime.value;
         if (composer) {
